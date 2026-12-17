@@ -1,0 +1,497 @@
+====================================================================
+MAR SEM FIM — TUDO DO JOGO (para o Claude reconstruir no Roblox)
+====================================================================
+Claude, este texto explica TUDO que tem no meu jogo MAR SEM FIM.
+Sua tarefa: reconstruir esse jogo no modelo do Roblox, ou seja,
+no Roblox Studio, em Lua (Luau), do jeito que o Roblox funciona.
+Leia tudo antes de escrever qualquer código. Não invente outra
+direção: o jogo já foi pensado, testado em demonstração 3D e
+aprovado por mim em cada detalhe abaixo. Se algo aqui estiver
+claro, faça exatamente assim. Se algo faltar, pergunte antes de
+inventar.
+
+Meu nome é Ryan. Eu não programo: você escreve o código, eu colo
+no Studio e testo apertando Play (F5). Por isso: código completo,
+pronto para colar, comentado em português simples, e um passo de
+cada vez, testando sempre. Nada de me mandar pedaço solto sem
+explicar onde cola.
+
+--------------------------------------------------------------------
+1. O QUE É O JOGO
+--------------------------------------------------------------------
+- Nome do jogo: MAR SEM FIM (só isso, sem "Ryan" no título).
+- Gênero: RPG / MMO pirata jogável, em terceira pessoa, mundo
+  aberto com ilhas ligadas por mar navegável.
+- Inspiração de MECÂNICA: Ether 2050 (o jogo do criador
+  @gabriel.cta): classes, hotbar com cooldown, loot para quem dá
+  o último golpe, raridades, caçadas diárias, aura/título de
+  fundador, porto vivo, progressão por nível. Copiar só as
+  IDEIAS e mecânicas. NUNCA copiar marca, nome, personagens ou
+  universo do Ether 2050.
+- Inspiração de MUNDO e VISUAL: ilhas no estilo Berk, de Como
+  Treinar Seu Dragão (vila em encosta de montanha, casas
+  coloridas de madeira com telhado curvo, Grande Salão no topo,
+  porto embaixo do penhasco, cachoeira, arcos de pedra no mar)
+  misturado com One Piece (mundo de ilhas temáticas, cada ilha
+  com seu povo e clima, navio com figura de proa, recompensa/
+  cartaz de procurado subindo, tripulação, Marinha perseguindo
+  pirata). Copiar só o clima/ideia. NUNCA copiar personagens,
+  frutas, nomes ou história de One Piece.
+- SEM DRAGÕES. Decisão minha, definitiva: nada de dragão voando,
+  pousado, esculpido, raça de dragão, tema de dragão. A ilha é
+  inspirada em Berk, mas o mundo é pirata, sem dragões.
+- Nomes TODOS inventados. NUNCA usar Natal-RN nem nome de lugar
+  real brasileiro no jogo. Os nomes oficiais estão na seção 4.
+- História de fundo (para dar alma, não precisa de cutscene):
+  centenas de ilhas, a Armada Real/Marinha manda nos mares, o
+  jogador é um capitão jovem começando no Nível 1, sem nem um
+  barco direito. Sonho: cruzar o Mar Sem Fim e achar o Tesouro
+  do Primeiro Capitão, cujo mapa foi dividido em 7 pedaços.
+  Poderes vêm dos Cristais do Abismo — e todo poder tem preço:
+  quem usa um cristal nunca mais nada. A recompensa (bounty) do
+  jogador sobe conforme ele vence. A tripulação é recrutada
+  pelo caminho.
+- Visual: 3D bonito e o mais realista que o Roblox permitir sem
+  pesar no celular. Luz de pôr do sol, sombras suaves, cores
+  naturais (não saturadas demais), materiais com textura
+  (pedra, madeira, tecido, couro, metal), céu bonito, mar com
+  brilho do sol. Nada de visual chapado/vetor. Demo leve e
+  funcional: tem que rodar bem no meu iPhone.
+- Interface limpa, encaixada na tela do celular (retrato e
+  paisagem), respeitando notch/Dynamic Island e barra inferior.
+  Nada de botão um em cima do outro, nada cortado nas bordas.
+
+--------------------------------------------------------------------
+2. REGRAS FIXAS DO MUNDO (não quebrar nunca)
+--------------------------------------------------------------------
+1. Sem dragões (ver seção 1).
+2. Nomes inventados, nunca Natal-RN.
+3. TODA construção segue o MESMO padrão visual viking+pirata
+   medieval: pedra + madeira, vigas aparentes, telhado curvo
+   (pontas viradas para cima), janelas com grade/moldura,
+   placas de loja, rua de pedra, tochas com luz quente.
+   Nada fora do padrão, nenhuma casa moderna ou genérica.
+4. O PORTO é a parte mais importante de uma ilha pirata.
+   Porto de verdade: cais grande de pedra e madeira, navios
+   ancorados direito (carga, pesca, mercante, da Marinha),
+   guindaste, caixas e barris, armazéns, mercado do porto,
+   marinheiros carregando carga, cordas e âncoras, farol,
+   passarela. Não é um píerzinho com dois barcos.
+5. Posto da Marinha em ilha principal (e presença nas outras):
+   prédio azul e branco, bandeira, marinheiros uniformizados
+   guardando e patrulhando, torre de vigia, cartazes de
+   procurado na parede, inspetores no porto.
+6. Mar de SUPERFÍCIE perigoso e bonito (o jogador não entra
+   debaixo d'água, então não detalhar fundo do mar): mar
+   gigante, ondas grandes com crista, espuma branca nas
+   cristas e na praia, cor mudando com a profundidade vista de
+   cima, brilho do sol na água, correntes visíveis (faixas de
+   espuma) que empurram o navio, tempestade de vez em quando
+   (chuva inclinada, raio visível com clarão e trovão, navio
+   balançando forte, spray na proa), névoa no horizonte, ilhas
+   longe aparecendo na névoa.
+7. Mapa sem sobreposição: nada em cima de nada, nada flutuando,
+   nada atravessando parede/telhado/árvore. Casas em lotes ao
+   lado das ruas, NUNCA em cima da rua. Árvores só nos cantos
+   verdes. Uma rua principal só na vila inicial. Poucos NPCs,
+   bem espaçados. Placas poucas e espaçadas.
+8. Escadas com física: sobe degrau por degrau, de verdade.
+9. Ilha com relevo de verdade, não plana: montanha, encosta,
+   rio, cachoeira com ponte, mirante, vila de pesca, fazenda.
+   Usar Terrain do Roblox com relevo suave (não degraus retos,
+   não bolas cinzas empilhadas — isso já deu errado uma vez).
+10. Cenários e personagens FIXOS: o que foi definido não muda
+    de uma versão para outra sem eu pedir. Continuidade:
+    nível só sobe, recompensa só sobe, roupa dos NPCs fixos
+    não muda.
+11. Navio Caranguejo-Leão é SÓ do protagonista. Piratas rivais
+    têm barcos próprios, diferentes, com tripulação deles.
+    Nunca reutilizar o modelo do meu navio para rival.
+12. Tripulação NÃO segue o jogador o tempo todo. Eles vivem no
+    porto/navio e entram na batalha, caverna e missão. Tem
+    botão de chamar/dispensar.
+13. Correr é liga/desliga (toggle), sem estamina por enquanto.
+14. Roupa modelada no corpo, conferida peça por peça: nada
+    atravessando cabelo, chapéu do tamanho exato da cabeça,
+    bandana sem fundir no cabelo, cabelo espetado sem furar
+    chapéu/bandana, capa caindo nas costas POR CIMA da roupa
+    (nunca dentro dela) e balançando ao andar. Roupa de homem
+    masculina, roupa de mulher feminina. Homem bem masculino,
+    mulher bem feminina, cabeça proporcional (não cabeçuda).
+
+--------------------------------------------------------------------
+3. TELA INICIAL, CRIAÇÃO E ENTRADA NO JOGO
+--------------------------------------------------------------------
+- Tela inicial de jogo de verdade: arte de capa em tela cheia
+  atrás do logo MAR SEM FIM, moldura dourada, zoom lento na
+  capa, música ambiente. Botões: JOGAR, CONTINUAR, CRIAR
+  PERSONAGEM, CONFIGURAÇÕES. Mostrar versão do jogo.
+- CRIAR PERSONAGEM: nome, classe (seção 6), homem ou mulher,
+  cor de pele/cabelo/roupa, chapéu/bandana, prévia ao vivo.
+  O nome escolhido aparece no HUD, nos diálogos e no cartaz
+  de procurado. Editor separado da ilha, em cena própria:
+  personagem grande, perto da câmera, parado, com setas
+  ◀ ▶ para girar. Painel de opções em metade da tela,
+  personagem grande na outra metade.
+- ROLETA DAS RAÇAS: ao apertar JOGAR, a roleta gira SOZINHA
+  na hora (sem botão GIRAR), define a raça naquele momento e
+  trava. Cada raça tem vantagem (buff) E desvantagem. Save
+  antigo sem raça também gira ao entrar. Raças já definidas
+  no código atual (manter):
+    * Humano — equilibrado, +10% de XP.
+    * Elfo da Névoa — +crítico e +velocidade, -15% de vida,
+      orelhas pontudas.
+    * Anão do Porto — +35% de vida, -velocidade.
+    * Tritão — +20% de ouro do loot, +velocidade.
+    * Guardião do Abismo (raro) — +30% de dano, +15% de vida,
+      coroa de cristal. (Era "Dracônico", foi renomeado porque
+      não quero dragões; manter o id interno se existir save.)
+  A raça aparece no personagem (orelha, coroa etc.) e no HUD.
+- Aura e título de fundador: aura de brasas/raios e título
+  "👑 Capitão Fundador" sobre a cabeça, no estilo kit
+  fundador: cosmético, sem vantagem de poder injusta.
+- CONFIGURAÇÕES: qualidade gráfica, música/som, sensibilidade
+  de câmera, botão de girar tela (de lado/em pé) para celular.
+
+--------------------------------------------------------------------
+4. AS 10 ILHAS (cada uma com povo, tema e clima próprios)
+--------------------------------------------------------------------
+1. PORTO DA ÂNCORA QUEBRADA (ilha principal/inicial)
+   Ilha viking dos pescadores. Montanha com neve atrás, vila
+   colorida na encosta, Grande Salão no topo, praça com fonte,
+   mercado, ferreiro, quadro de caçadas, posto da Marinha,
+   porto completo com farol vermelho e branco (luz girando),
+   cachoeira e laguinho, rio até a praia, estrada de pedra com
+   curvas do porto até o salão. Jogador nasce no píer olhando
+   para a vila. Mobs fracos por perto (caranguejos, esqueletos)
+   para upar do nível 1 ao 10.
+2. LAGOA SERENA — pescadores calmos, lagoa, pesca. O caranguejo
+   gigante é o CHEFE daqui (foi tirado da ilha principal).
+3. ESTREITO DAS CORRENTES — passagem estreita, correntes fortes
+   que empurram o navio, forte de pedra guardando o estreito.
+4. MIL BARRACAS — ilha dos mercadores ricos, mercado gigante,
+   barracas de todo tipo, preços e itens raros.
+5. VÉSPERA AFUNDADA — ilha dos magos inteligentes, ruínas meio
+   afundadas, cristais, névoa roxa, magia.
+6. TORRES DE GELO — ilha de gelo, torres congeladas, neve,
+   povo do frio.
+7. PENHASCOS DO TROVÃO — ilha vulcânica/selvagem, penhascos,
+   lava, tempestades, povo selvagem.
+8. DUNA DA LAMPARINA — ilha de deserto, dunas, lamparinas,
+   caravanas.
+9. FORTALEZA DA CORRENTE DE FERRO — ilha dominada por vilão/
+   Marinha, fortaleza de ferro, prisão, guardas fortes.
+10. ILHA DO PRIMEIRO CAPITÃO — ilha final do tesouro, o lugar
+    do Tesouro do Primeiro Capitão, mobs e chefe mais fortes.
+Cada ilha: píer para ancorar, casas no padrão da seção 2
+adaptadas ao tema, marco visual do tema, baú de tesouro
+escondido, mobs mais fortes conforme a distância, ponto de
+upar (up spot) por faixa de nível, NPCs do povo da ilha.
+Viagem entre ilhas é de NAVIO, pelo mar (seção 5), não teleporte
+grátis — teleporte só se eu pedir depois.
+
+--------------------------------------------------------------------
+5. NAVIO E NAVEGAÇÃO
+--------------------------------------------------------------------
+- Navio do protagonista: CARANGUEJO-LEÃO. Navio grande estilo
+  One Piece sem copiar Sunny/Merry: casco redondo de madeira
+  com faixa dourada, figura de proa caranguejo-leão, dois
+  mastros, velas listradas estufadas, bandeira pirata, cabine
+  na popa com janelas acesas, leme, canhões, cordas, escadas,
+  convés largo, cesto da gávea, âncora.
+- Embarcar perto do navio ancorado, sentar no leme e velejar
+  livre pelo mar (W/S acelera/freia, A/D vira; no celular,
+  botões na tela). Capitão no leme, tripulação a bordo,
+  tripulação usa os canhões em batalha naval.
+- Rastro de espuma atrás do navio, balanço nas ondas, câmera
+  atrás do navio, HUD náutico: nós (velocidade), vento, ilha
+  mais perto, aviso de corrente e estado do mar.
+- Desembarcar na praia/píer; o navio fica ancorado onde parou.
+- Navios rivais: barcos próprios e diferentes, com tripulação
+  rival desenhada, patrulhando/atacando no mar.
+- Navio funciona também como "montaria" do jogo: é o meio de
+  viagem, de carga e de batalha.
+
+--------------------------------------------------------------------
+6. AS 4 CLASSES (de verdade separadas: arma, animação e papel)
+--------------------------------------------------------------------
+1. ESPADACHIM — katana bonita: lâmina curva prateada com fio e
+   hamon, tsuba redonda com borda dourada, cabo trançado azul-
+   marinho, bainha (saya) laqueada vinho com cordão. FIO PARA
+   CIMA dentro da bainha, igual à capa do jogo; ao sacar
+   (iaido: agacha, empurra a saya, arco de corte com brilho,
+   rastro e som "shing") a lâmina já sai orientada, sem girar
+   no meio do golpe. Combo de 4 golpes com giro de corpo,
+   passo à frente, rastro luminoso e arcos de corte, dano no
+   frame do impacto, tremida de câmera e empurrão no mob.
+   Postura de guarda, corpo acompanha o corte. Espada na
+   bainha na cintura quando não está lutando. Dano alto de
+   perto. Pesquisar como espadachim de verdade segura e usa a
+   espada antes de animar — nada de espada atravessada no corpo.
+2. ATIRADOR — arco recurvo com anéis dourados, aljava nas
+   costas. Animação: tira flecha, encaixa, puxa a corda até a
+   bochecha (corda dobra), mira acompanhando o alvo, solta com
+   recuo e vibração da corda, flecha girando com rastro.
+   Tiro múltiplo e tiro carregado (Tiro Certeiro). Ataca de
+   longe.
+3. NAVEGADOR — mago pirata: cajado com cristal, conjura com
+   as mãos. Magias: vento, raio da tempestade (dano em área),
+   névoa, teleporte curto. Efeitos de luz/partícula caprichados.
+4. MÉDICO DE BORDO — cura o capitão e a tripulação perto,
+   revive quem caiu, e joga frasco que machuca mob um pouco.
+   Animação de jogar frasco, curar e reviver.
+Cada classe: arma própria na mochila que ataca no clique/toque,
+atributos próprios (dano, alcance, recarga, velocidade, vida),
+ícone/brasão compacto com nome na tela de escolha.
+
+--------------------------------------------------------------------
+7. PERSONAGEM, GUARDA-ROUPA E ANIMAÇÕES
+--------------------------------------------------------------------
+- Personagem humano proporcional e bonito: pernas longas com
+  coxa/panturrilha/joelho/tornozelo, tronco/cintura/ombros,
+  braços com bíceps/antebraço/mãos/dedos, cabeça proporcional,
+  olhos com íris e piscar, nariz, lábios, orelhas, sobrancelhas.
+  Homem bem masculino, mulher bem feminina.
+- GUARDA-ROUPA GIGANTE estilo MMO: dezenas de conjuntos e peças
+  soltas, vários cabelos, dezenas de cores, looks prontos de um
+  toque, busca, botão "Surpreende-me", remover tudo. Grade de
+  quadradinhos bonitos com ícone da peça; clicou, vestiu na
+  hora. Abas compactas. Acessórios piratas com ícone: chapéu,
+  bandana, tapa-olho, papagaio no ombro, capa, faixa, saia,
+  casaco, botas, armadura negra (homem e mulher), aura de
+  raios negros com brilho verde, etc. Roupa feminina feminina,
+  masculina masculina. TUDO conferido peça por peça em todos
+  os corpos/cabeças: sem clipping, sem flutuar (regras seção 2).
+- Edição do guarda-roupa em cena separada: personagem sozinho
+  sobre círculo mágico dourado, ilhotas flutuantes e nuvens
+  paradas ao fundo, nada do jogo passando na frente. Botão de
+  prévia de animações rodando em sequência com nome na tela.
+  Nomes bonitos na tela: "Teu Capitão", "Guarda-roupa do
+  Capitão", "Começar a aventura", "Pronto, voltar ao jogo".
+- ANIMAÇÕES caprichadas para TUDO: andar, correr, pular,
+  esquivar (dash com invencibilidade curta, rastro e cooldown),
+  sacar katana + combo, arco completo, conjurar magia, frasco/
+  cura/reviver, tomar dano, morrer, comemorar LEVEL UP, nadar,
+  subir escada. NPCs e mobs também animados (andar, atacar,
+  tomar dano, morrer). Nada de personagem duro/deslizando.
+  Bibliotecas livres já pesquisadas: Quaternius, KayKit e Kenney
+  (CC0, mas low-poly estilizado — trocar o personagem por elas
+  mataria guarda-roupa/gênero/classes; só usar se não quebrar
+  nada). Mixamo é royalty-free em jogo, mas proibido redistribuir
+  o arquivo cru. No Roblox, usar o sistema de animação do
+  próprio Roblox.
+
+--------------------------------------------------------------------
+8. COMBATE, MOBS, LOOT E PROGRESSÃO
+--------------------------------------------------------------------
+- Combate em tempo real, terceira pessoa, câmera que segue.
+  Hotbar com 6 habilidades, cooldown visível, guarda e esquiva
+  na hotbar. Habilidade sem inimigo no alcance NÃO gasta
+  energia nem cooldown.
+- Controles: WASD/setas e toque para andar, joystick no
+  celular; F ataca, Q esquiva, Shift correr (liga/desliga).
+  No celular: só joystick, atacar, pular, esquiva e 2-3
+  habilidades visíveis; o resto atrás do botão ☰. HUD compacto
+  e transparente, nada sobreposto. Barra de ajuda só no começo.
+- Mobs com nome + LV + ⚡Power sobre a cabeça, barra de vida.
+  Tipos de comportamento: bando que cerca (ex.: esqueletos) e
+  mob que foge (ex.: caranguejos). Caranguejos e esqueletos na
+  ilha inicial; mobs temáticos e mais fortes nas outras ilhas.
+  Pontos de upar por ilha/faixa de nível. XP de farm decai se
+  ficar no mesmo lugar para sempre (força explorar).
+- LOOT PARA QUEM DÁ O ÚLTIMO GOLPE (last hit), igual Ether.
+  Dano flutuante na tela, CRÍTICO destacado. Raridades
+  (comum → lendário), qualidade em %, runa de concha, conjunto
+  (set) do capitão com bônus, soquete e habilidade embutida no
+  item. Mochila/inventário. Morrer derruba itens da mochila em
+  saco de loot no chão; marca de PK para quem mata jogador.
+- Progressão: Level, XP, Ouro e Recompensa (bounty) no HUD e
+  no leaderstats. Matar chefe dá LEVEL UP na hora, com efeito
+  e texto grande. Atributos que sobem com nível. "Despertar"
+  em nível alto = "renascer como lenda". Progresso salvo
+  (DataStore, com proteção se estiver desligado no Studio).
+- Chefe: Caverna do Capitão Esqueleto, caverna de 3 andares
+  por ilha com chefe no fundo, cristais e baú de tesouro.
+  Baús escondidos pelas ilhas.
+
+--------------------------------------------------------------------
+9. SISTEMAS DA VILA E EVENTOS
+--------------------------------------------------------------------
+- MERCADO (porto seguro): vender loot por ouro, comprar itens.
+- FERREIRO: melhorar arma/armadura pagando ouro.
+- QUADRO DE CAÇADAS: missões diárias de caça com NPC
+  responsável (Capitã Luma), recompensa em ouro/XP.
+- CARTAZ DE PROCURADO: mostra o jogador, nome e recompensa
+  subindo a cada vitória. Cartazes também no posto da Marinha.
+- ARENA DE DUELO: PvP organizado, 1x1, com plateia.
+- INVASÃO DE FROTA: evento em que frota inimiga invade o porto
+  e quem defende disputa o Baú Misterioso.
+- TRIPULAÇÃO NPC fixa: Nina, a Navegadora (🧭); Beto, o
+  Cozinheiro (🍖); Tuca, o Vigia (🔭). Andam pela ilha, falam
+  com balão de fala, vivem no porto/navio, entram em batalha/
+  caverna/missão quando chamados (seção 2, regra 12). Outros
+  capitães/jogadores andando e conversando no porto para o
+  mundo parecer vivo. Vida selvagem simples (gaivotas, peixes
+  pulando, tartarugas) sem detalhe exagerado.
+- DIA/NOITE: relógio do jogo, ciclo começando no pôr do sol,
+  tochas e janelas acesas à noite, céu e luz mudando com a
+  hora e com tempestade. Sons da natureza e música ambiente.
+- Mapa-múndi e minimapa com marcador de missão.
+
+--------------------------------------------------------------------
+10. O QUE JÁ EXISTE EM CÓDIGO LUA (não começar do zero)
+--------------------------------------------------------------------
+Já existem dois arquivos Lua prontos, escritos e corrigidos.
+NÃO existe arquivo de projeto .rbxl vindo de mim: o projeto
+salvo fica na minha conta do Roblox, no Studio. Se você
+procurar um .rbxl no meu computador, não vai achar — é para
+usar estes dois códigos:
+
+A) 00-JOGO-INTEIRO.lua — SERVIDOR (2.641 linhas)
+   Cola em: ServerScriptService > + > Script (apagar o texto
+   que vem dentro e colar tudo).
+   O que ele já faz sozinho:
+   - Monta o mundo: ilha principal com Terrain (praia, encosta,
+     montanha com neve, vila, Grande Salão, porto, farol com
+     feixe girando, navios, estrada de pedra com curvas,
+     cachoeira, praça com fonte, pôr do sol, spawn no píer) e
+     as outras 9 ilhas temáticas no mar, cada uma com píer,
+     casas, marco do tema, baú e mobs mais fortes.
+   - Navio Caranguejo-Leão funcional: senta no leme dourado e
+     veleja entre as ilhas (W/S acelera/freia, A/D vira),
+     escada para subir.
+   - Sistemas: leaderstats Level/XP/Ouro/Recompensa, 4 classes
+     com arma na mochila, combate, crítico, loot do último
+     golpe, DataStore com proteção.
+   - Mobs caranguejos/esqueletos com nome+LV+⚡Power perseguindo
+     o jogador, na ilha principal e nas outras.
+   - Tripulação Nina, Beto e Tuca andando e falando.
+   - Mercado (vender loot), ferreiro (melhorar arma), quadro de
+     caçadas com missões, cartaz de procurado.
+   - Caverna do Capitão Esqueleto com chefe LV 10, cristais e
+     baú de 400 ouros.
+   - Roleta de raças (5 raças da seção 3), aura/título Capitão
+     Fundador, guarda-roupa simples (cores + chapéu/bandana/
+     papagaio), ciclo dia/noite de 10 minutos começando no
+     pôr do sol.
+   - Cria os RemoteEvents que a tela usa e apaga a versão
+     antiga do mundo ao rodar de novo (não duplica).
+
+B) 00-TELA-E-HUD.lua — CLIENTE (365 linhas)
+   Cola em: StarterPlayer > StarterPlayerScripts > +
+   LocalScript (apagar o texto e colar tudo).
+   O que ele já faz: tela inicial com capa e logo MAR SEM FIM
+   (JOGAR, CRIAR PERSONAGEM/classe, CONFIGURAÇÕES), roleta de
+   raças ao apertar JOGAR, guarda-roupa, HUD (vida/XP/ouro/
+   recompensa/classe/raça/loot/caçada), teclas F/Q/Shift e
+   botões de atacar/esquiva no celular. Fala com o servidor
+   pelos RemoteEvents: EscolherClasse, Ataque, Esquiva,
+   Correr, AplicarVisual (nomes iguais dos dois lados).
+
+Arquivos antigos 01 a 05 (servidor principal, mobs, HUD, classe,
+ilha v2) foram SUBSTITUÍDOS pelos dois acima. Não usar os
+antigos junto, senão duplica tudo. A ilha v2 detalhada (05)
+já está dentro do 00-JOGO-INTEIRO.lua.
+
+⚠️ ERRO JÁ COMETIDO E CORRIGIDO — NÃO REPETIR:
+A primeira versão tentou ser UM script só que se copiava para
+o cliente escrevendo RunContext em runtime. Deu o erro real no
+meu Studio: "The current thread cannot write 'RunContext'
+(lacking capability PluginOrOpenCloud)". Script de servidor NÃO
+pode escrever RunContext nem LocalScript.Source em runtime, e
+botão de GUI conectado no servidor NÃO dispara. Por isso são
+DOIS arquivos: um Script no servidor e um LocalScript no
+cliente. Não tente voltar para um arquivo só.
+
+Estado honesto: o código passou em revisão e validação de
+sintaxe, mas ainda NÃO foi confirmado rodando inteiro no meu
+Studio. Se der linha vermelha na janela Saída (Output), eu te
+mando print e você corrige na hora, sem reescrever tudo.
+
+--------------------------------------------------------------------
+11. COMO COLAR NO STUDIO (passo a passo para mim)
+--------------------------------------------------------------------
+1. Abrir o Roblox Studio e o lugar salvo do jogo (ou criar um
+   lugar novo "Baseplate" se for começar limpo).
+2. Apagar scripts antigos (01 a 05 e LocalScripts antigos).
+3. No Explorer (Janela > Explorador), passar o mouse em
+   ServerScriptService, clicar no + que aparece, escolher
+   Script. Apagar o texto que vem dentro (Ctrl+A, Delete) e
+   colar TODO o 00-JOGO-INTEIRO.lua (Ctrl+V).
+4. Abrir StarterPlayer > StarterPlayerScripts, clicar no +,
+   escolher LocalScript. Apagar o texto e colar TODO o
+   00-TELA-E-HUD.lua.
+5. Apertar Play (F5) e testar: tela inicial, JOGAR, roleta,
+   nascer no porto, andar com WASD, atacar com F, esquiva Q.
+6. Se der erro: abrir Janela > Saída, tirar print da linha
+   vermelha e mandar para você corrigir.
+7. Salvar sempre: Ctrl+S e Arquivo > Publicar no Roblox, com
+   o nome MAR SEM FIM, para guardar na minha conta. Cada
+   código novo soma no mesmo lugar e salva por cima; no final
+   está tudo junto. Código novo vai em Script novo, sem apagar
+   os antigos (exceto quando você mandar substituir).
+
+Observações práticas:
+- Roblox Studio e publicar o jogo são grátis. Para liberar
+  para todas as idades existe regra do Roblox (assinatura ou
+  taxa em Robux); para começar e testar, não pago nada. Não
+  prometa monetização nem coloque loot por dinheiro real.
+- Você (Claude) não consegue abrir o Studio na minha máquina
+  nem publicar na minha conta: você escreve, eu colo e testo.
+- Meu acesso é pelo PC com Windows e pelo iPhone: tudo tem que
+  caber e funcionar bem nos dois.
+
+--------------------------------------------------------------------
+12. COMO VOCÊ DEVE TRABALHAR (instruções para o Claude)
+--------------------------------------------------------------------
+1. Construir POR PARTES, uma tarefa de cada vez, testando cada
+   parte no Play antes de passar para a próxima. Ordem sugerida:
+   (a) confirmar os 2 códigos atuais rodando sem erro;
+   (b) ilha principal bonita igual à descrição (conferir print
+   meu e corrigir o que estiver feio — montanha, casas, porto);
+   (c) tela inicial + criação + roleta; (d) classes e combate;
+   (e) mobs, loot e progressão; (f) mercado/ferreiro/caçadas;
+   (g) navio e outras ilhas; (h) caverna/chefe, arena, invasão;
+   (i) guarda-roupa gigante e animações; (j) polimento visual
+   e interface no celular.
+2. Antes de construir qualquer coisa, pesquisar a referência
+   que eu nomear (Berk, One Piece, Ether 2050, roupa pirata,
+   como espadachim luta) e construir seguindo a referência,
+   sem copiar marca/personagem.
+3. Conferir peça por peça, em tamanho de celular, antes de
+   dizer que está pronto. "Feito" não é "conferido": eu já
+   achei roupa atravessando cabelo, casa em cima de rua, ilha
+   plana, porto simples, botão empilhado e jogo que não
+   jogava. Não repita isso.
+4. Sem assets externos nem IDs de terceiros: tudo por código
+   (Parts, Terrain, materiais do Roblox), organizado em pastas
+   no Workspace, ancorado, apagando a versão antiga ao rodar
+   de novo para não duplicar.
+5. Código completo e pronto para colar, comentado em português
+   simples. Dizer exatamente onde cola (qual serviço, Script
+   ou LocalScript) e o que eu devo ver ao apertar Play.
+6. Se der erro, corrigir o erro do print sem reescrever o jogo
+   inteiro e sem quebrar o que já funcionava.
+7. Respeitar as regras fixas da seção 2 em toda entrega nova.
+   Se um pedido meu novo conflitar com uma regra antiga, me
+   avisar e perguntar antes de mudar.
+8. Falar comigo em português brasileiro, direto e simples.
+   Eu mando comandos curtos e espero execução e resultado.
+   Mostrar progresso de verdade: o que está fazendo agora, o
+   que terminou, o que está pausado. Uma coisa de cada vez.
+9. Não inventar: sem prova social, sem número que não existe,
+   sem prometer que algo funciona sem ter testado. Se não foi
+   testado no Studio, dizer que não foi testado.
+10. No final de cada parte, me dizer o próximo passo em uma
+    frase e esperar meu "pode mandar" para a parte seguinte.
+
+Resumo em uma frase: MAR SEM FIM é o meu RPG/MMO pirata de
+ilhas viking+pirata sem dragões, com 4 classes, roleta de
+raças, navio Caranguejo-Leão, 10 ilhas temáticas, porto vivo,
+loot do último golpe e interface limpa de celular — já existe
+em 2 códigos Lua (servidor + tela/HUD) e sua missão é fazer
+isso rodar bonito e completo no Roblox Studio, por partes,
+testando comigo.
+====================================================================
+FIM — pode começar confirmando que leu e dizendo qual é a parte 1.
+====================================================================
